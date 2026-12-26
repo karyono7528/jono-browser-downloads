@@ -2,6 +2,9 @@
 
 Browser ringan berbasis **WebView2** (Windows-native, tanpa Electron/Chromium
 bundle) untuk pengujian web app dan otomasi **AEGIS**.
+## Tampilan Jono Browser
+
+![Jono Browser](assets/JonoBrowser.png)
 
 - **Stack**: Rust (stable) + Win32 API native + Microsoft Edge WebView2 Runtime (`x86_64`).
 - **Ukuran binary aktual (`v0.2.4`)**: `jono.exe` ~`689,5 KB` (LTO, strip, `codegen-units=1`, target < 3 MB) + `WebView2Loader.dll` ~`157,1 KB`.
