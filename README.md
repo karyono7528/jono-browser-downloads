@@ -12,6 +12,14 @@ bundle) untuk pengujian web app dan otomasi **AEGIS**.
 - **CDP endpoint**: `127.0.0.1` saja (tidak pernah `0.0.0.0`), dengan validasi `Host`/`Origin`.
 - **Profil terisolasi**: `--profile <nama>` → folder `user-data/<nama>` (dilindungi named mutex per profil).
 
+## Download
+
+**Jono Browser v0.2.4 — Windows x64**
+
+[Unduh Jono Browser v0.2.4](https://github.com/karyono7528/jono-browser-downloads/releases/tag/v0.2.4)
+
+Lihat [seluruh versi Jono Browser](https://github.com/karyono7528/jono-browser-downloads/releases).
+
 ## Prasyarat Runtime & Build
 
 - **OS**: Windows 10 / Windows 11 (`x86_64`).
