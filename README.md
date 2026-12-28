@@ -1,24 +1,37 @@
-# Jono Browser (`v0.2.4`)
+# Jono Browser (`v0.2.5-beta`)
 
-Browser ringan berbasis **WebView2** (Windows-native, tanpa Electron/Chromium
-bundle) untuk pengujian web app dan otomasi **AEGIS**.
+**The Lightweight Application Testing Browser with Advanced Privacy Protection.**  
+*Lightweight by Architecture. Private by Design. Built for Developers.*
+
+> **Status Rilis (`Beta Testing`):** Pilar **Lightweight Application Testing Browser** berstatus **PASS**. Pilar **Advanced Private Browsing** berstatus **PARTIAL PASS** (isolasi sesi, InPrivate, cleanup & crash recovery, redaksi log, Tracking Prevention, HTTP Proxy, SOCKS5 DNS, dan no-direct-fallback **PASS**; uji interaktif Windows Hello & HTTPS trusted-CA `CONNECT` **PARTIAL PASS**; live Tor daemon **NOT TESTED**; spoofing fingerprint JS **DOCUMENTED LIMITATION**).
+
+Browser native Windows berbasis **Rust + Win32 API + Microsoft Edge WebView2 Runtime** (tanpa Electron maupun Chromium bundle) dengan dua pilar utama:
+
+1. **Lightweight Application Testing Browser** — Metadata-first tab architecture, Real WebView Unload & On-Demand Restoration, `ResourceScheduler`, `MemoryBudgetController`, `PredictiveLifecycleEngine`, endpoint CDP loopback (`127.0.0.1`), dan `AutomationLease` untuk integrasi **AEGIS**.
+2. **Advanced Private Browsing (`--private` / `Ctrl+Shift+N`)** — `PrivateSessionManager` terisolasi, WebView2 InPrivate controller, `ClearBrowsingData` & penghapusan direktori `_private_*` dengan startup crash recovery, non-persisten history & downloads, redaksi URL privat di log, Tracking Prevention (`Basic`/`Balanced`/`Strict`), konfigurasi Proxy (`Direct`/`HTTP`/`HTTPS`/`SOCKS5`/`TorSocks5`) tanpa fallback diam-diam ke Direct, serta opsi penguncian Windows Hello (`IUserConsentVerifierInterop`).
+
 ## Tampilan Jono Browser
 
 ![Jono Browser](Jono-Browser.png)
 
 - **Stack**: Rust (stable) + Win32 API native + Microsoft Edge WebView2 Runtime (`x86_64`).
-- **Ukuran binary aktual (`v0.2.4`)**: `jono.exe` ~`689,5 KB` (LTO, strip, `codegen-units=1`, target < 3 MB) + `WebView2Loader.dll` ~`157,1 KB`.
-- **Paket distribusi (`dist\jono-v0.2.4.zip`)**: ~`423,5 KB` berisi tepat 4 file (`jono.exe`, `WebView2Loader.dll`, `jono.json`, `README.md`).
+- **Ukuran binary aktual (`v0.2.5-beta`)**: `jono.exe` `1.212.416` bytes (~`1,21 MB`, SHA-256: `053E72AEF68B18A9B4B157B56E74DE80A290D2DD4D0AAB56C769A4BFD84D724D`) + `WebView2Loader.dll` ~`157,1 KB`.
+- **Paket distribusi (`jono-v0.2.5-beta.zip`)**: `667.539` bytes (~`652 KB`, SHA-256: `D8C0E997919078D03415E464D0243205F3819BE29556D6C0CB077ECE0DEAD6D4`) berisi tepat 4 file (`jono.exe`, `WebView2Loader.dll`, `jono.json`, `README.md`).
 - **CDP endpoint**: `127.0.0.1` saja (tidak pernah `0.0.0.0`), dengan validasi `Host`/`Origin`.
 - **Profil terisolasi**: `--profile <nama>` → folder `user-data/<nama>` (dilindungi named mutex per profil).
 
 ## Download
 
-**Jono Browser v0.2.4 — Windows x64**
+**Jono Browser v0.2.5-beta — Windows x64 (`Beta Testing`)**
 
-[Unduh Jono Browser v0.2.4](https://github.com/karyono7528/jono-browser-downloads/releases/tag/v0.2.4)
+[Unduh Jono Browser v0.2.5-beta](https://github.com/karyono7528/jono-browser-downloads/releases/tag/v0.2.5-beta)
 
 Lihat [seluruh versi Jono Browser](https://github.com/karyono7528/jono-browser-downloads/releases).
+
+### Tiga Kualifikasi Eksternal yang Masih Terbuka (Syarat Full GA)
+1. **Windows Hello Interactive Qualification (`NOT TESTED`):** Uji biometrik/PIN pengguna langsung.
+2. **HTTPS Proxy Trusted-CA `CONNECT` (`NOT TESTED`):** Uji pada Windows Sandbox / VM terisolasi.
+3. **Tor Live Circuit & Exit IP (`NOT TESTED`):** Uji dengan daemon `tor.exe` eksternal nyata.
 
 ## Prasyarat Runtime & Build
 
@@ -39,7 +52,7 @@ cargo build --release
 
 | Skrip | Menguji |
 | --- | --- |
-| `cargo test --release` | 22 unit test: profil & path traversal, mutex, bookmark JSON atomik, favicon, SHA1/base64, handshake WS, Host/Origin & smuggling, `memory::collect`, dan Automation Lease |
+| `cargo test --release` | 95 unit test: profil & path traversal, mutex, bookmark JSON atomik, favicon, SHA1/base64, handshake WS, Host/Origin & smuggling, `memory::collect`, scheduler, fast restore, predictive lifecycle, DPAPI gateway guard, privacy & Tor/proxy/lock, serta Automation Lease |
 | `node cdp_smoke.mjs [port]` | Endpoint CDP: `/json`, `/json/version`, WS + 5 method CDP wajib |
 | `node verify_error_page.mjs` | Halaman kesalahan: navigasi gagal → halaman darurat tanpa crash |
 
@@ -112,7 +125,7 @@ Default port CDP adalah **9223**; bila port bentrok, aplikasi otomatis mencoba `
 Saat berjalan (tanpa `--no-cdp`), seluruh endpoint hanya bind ke `127.0.0.1` dengan validasi header `Host` dan `Origin`:
 
 - `GET http://127.0.0.1:<port>/json` — target CDP aktif (`id: "JONO1"`).
-- `GET http://127.0.0.1:<port>/json/version` — versi browser (`JonoBrowser/0.2.4`).
+- `GET http://127.0.0.1:<port>/json/version` — versi browser (`JonoBrowser/0.2.5-beta`).
 - `GET http://127.0.0.1:<port>/json/memory` — telemetri memori seluruh pohon proses (`host`, `browser`, `renderer`, `gpu`, `utility` Private Bytes/Working Set, jumlah proses, serta `system_memory_load_pct` & `system_avail_phys_bytes`).
 - `ws://127.0.0.1:<port>/devtools/page/JONO1` — WebSocket CDP.
 
