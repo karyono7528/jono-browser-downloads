@@ -8,15 +8,18 @@
 Browser native Windows berbasis **Rust + Win32 API + Microsoft Edge WebView2 Runtime** (tanpa Electron maupun Chromium bundle) dengan dua pilar utama:
 
 1. **Lightweight Application Testing Browser** — Metadata-first tab architecture, Real WebView Unload & On-Demand Restoration, `ResourceScheduler`, `MemoryBudgetController`, `PredictiveLifecycleEngine`, endpoint CDP loopback (`127.0.0.1`), dan `AutomationLease` untuk integrasi **AEGIS**.
-2. **Advanced Private Browsing (`--private` / `Ctrl+Shift+N`)** — `PrivateSessionManager` terisolasi, WebView2 InPrivate controller, `ClearBrowsingData` & penghapusan direktori `_private_*` dengan startup crash recovery, non-persisten history & downloads, redaksi URL privat di log, Tracking Prevention (`Basic`/`Balanced`/`Strict`), konfigurasi Proxy (`Direct`/`HTTP`/`HTTPS`/`SOCKS5`/`TorSocks5`) tanpa fallback diam-diam ke Direct, serta opsi penguncian Windows Hello (`IUserConsentVerifierInterop`).
+2. **Advanced Private Browsing (`--private` / `Ctrl+Shift+N`)** — `PrivateSessionManager` terisolasi, WebView2 InPrivate controller, identitas visual khusus (**Private Mode Visual Identity**: badge `PRIVATE BROWSING`, indikator `PRIVATE` pada address bar, ikon `🛡` pada tab, dan identitas konsisten pada multi-window), `ClearBrowsingData` & penghapusan direktori `_private_*` dengan startup crash recovery, non-persisten history & downloads, redaksi URL privat di log, Tracking Prevention (`Basic`/`Balanced`/`Strict`), konfigurasi Proxy (`Direct`/`HTTP`/`HTTPS`/`SOCKS5`/`TorSocks5`) tanpa fallback diam-diam ke Direct, serta opsi penguncian Windows Hello (`IUserConsentVerifierInterop`).
 
 ## Tampilan Jono Browser
 
-![Jono Browser](Jono-Browser.png)
+| Normal Browsing | Private Browsing |
+| --- | --- |
+| ![Normal Browsing](Jono-Browser.png) | ![Private Browsing](Jono-Browser-Private.png) |
+| Tampilan standar Jono Browser. | Tampilan privat dengan identitas visual ungu & badge `PRIVATE`. |
 
 - **Stack**: Rust (stable) + Win32 API native + Microsoft Edge WebView2 Runtime (`x86_64`).
-- **Ukuran binary aktual (`v0.2.5-beta`)**: `jono.exe` `1.212.416` bytes (~`1,21 MB`, SHA-256: `053E72AEF68B18A9B4B157B56E74DE80A290D2DD4D0AAB56C769A4BFD84D724D`) + `WebView2Loader.dll` ~`157,1 KB`.
-- **Paket distribusi (`jono-v0.2.5-beta.zip`)**: `667.539` bytes (~`652 KB`, SHA-256: `D8C0E997919078D03415E464D0243205F3819BE29556D6C0CB077ECE0DEAD6D4`) berisi tepat 4 file (`jono.exe`, `WebView2Loader.dll`, `jono.json`, `README.md`).
+- **Ukuran binary aktual (`v0.2.5-beta`)**: `jono.exe` `1.216.512` bytes (SHA-256: `55299F91ACEDCB424FE23C8FD19CA6C7E75B9748B58DAFFB2523F40F730C952A`) + `WebView2Loader.dll` ~`157,1 KB`.
+- **Paket distribusi (`jono-v0.2.5-beta.zip`)**: `669.586` bytes (~`654 KB`, SHA-256: `6E59F29C9D1CEDAF1516146CA4E7A5F91DB3EEB040773BAD7FC514939326BAE9`) berisi tepat 4 file (`jono.exe`, `WebView2Loader.dll`, `jono.json`, `README.md`).
 - **CDP endpoint**: `127.0.0.1` saja (tidak pernah `0.0.0.0`), dengan validasi `Host`/`Origin`.
 - **Profil terisolasi**: `--profile <nama>` → folder `user-data/<nama>` (dilindungi named mutex per profil).
 
